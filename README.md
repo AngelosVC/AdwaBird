@@ -16,7 +16,7 @@ Requires Linux, Python 3.10+, PyGObject, GTK 4.10+, libadwaita 1.5+ and librsvg.
 Download and extract `adwabird-1.0.0.tar.gz` from [Releases](https://github.com/AngelosVC/AdwaBird/releases/latest), or clone the repository. In the extracted directory:
 
 ```sh
-sh install.sh
+./install.sh
 ```
 
 Launch **AdwaBird** from GNOME or run `~/.local/bin/adwabird`. No root access is required. For a source checkout, `python3 app.py` also works.
