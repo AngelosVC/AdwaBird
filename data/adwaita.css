@@ -1,0 +1,126 @@
+/* Thunderbird 162 · GNOME. Solo interfaz: nunca el cuerpo de los mensajes. */
+@import url("acento.css");
+
+@-moz-document url-prefix("chrome://messenger/content/"), url-prefix("about:3pane"), url-prefix("about:message"), url-prefix("about:addressbook") {
+@media (forced-colors: none) and (prefers-contrast: no-preference) {
+  :root {
+    color-scheme: @SCHEME@ !important;
+    --g-window: color-mix(in srgb, light-dark(#fafafb, #222226) 90%, var(--g-tint));
+    --g-view: color-mix(in srgb, light-dark(white, #1d1d20) 90%, var(--g-tint));
+    --g-bar: color-mix(in srgb, light-dark(white, #2e2e32) 90%, var(--g-tint));
+    --g-side: color-mix(in srgb, light-dark(#ebebed, #2e2e32) 90%, var(--g-tint));
+    --g-pop: color-mix(in srgb, light-dark(white, #36363a) 90%, var(--g-tint));
+    --g-fg: light-dark(#222226, #fafafa);
+    --g-line: light-dark(#00000620, #00000060);
+    --g-hover: light-dark(#00000610, #ffffff12);
+    --g-active: light-dark(#0000061f, #ffffff20);
+    --g-focus: color-mix(in srgb, var(--g-accent) 67%, var(--g-fg));
+    font-family: system-ui, Ubuntu, Cantarell, sans-serif !important;
+    --color-surface-base: var(--g-view) !important;
+    --color-surface-subtle: var(--g-window) !important;
+    --color-surface-raised: var(--g-pop) !important;
+    --color-surface-lower: var(--g-side) !important;
+    --color-surface-border: var(--g-line) !important;
+    --color-text-base: var(--g-fg) !important;
+    --toolbar-background-color: var(--g-bar) !important;
+    --toolbar-text-color: var(--g-fg) !important;
+    --sidebar-background-color: var(--g-side) !important;
+    --sidebar-text-color: var(--g-fg) !important;
+    --selected-item-color: var(--g-accent) !important;
+    --selected-item-text-color: var(--g-on-accent) !important;
+    --focus-outline-color: var(--g-focus) !important;
+    --button-border-radius: 9px !important;
+    --listbox-border-radius: 9px !important;
+    --spaces-bg-color: var(--g-side) !important;
+    --spaces-bg-image: none !important;
+    --spaces-button-active-bg-color: var(--g-active) !important;
+    --spaces-button-active-text-color: var(--g-focus) !important;
+    --tabs-toolbar-background-color: var(--g-side) !important;
+    --tabs-toolbar-box-shadow: none !important;
+    --search-bar-background: var(--g-hover) !important;
+    --search-bar-focus-background: var(--g-view) !important;
+    --search-bar-border-color: transparent !important;
+    --search-bar-color: var(--g-fg) !important;
+  }
+
+  #unifiedToolbarContainer, #composeToolbar2, #FormatToolbar, #mail-toolbar-menubar2 {
+    background: var(--g-bar) !important;
+    color: var(--g-fg) !important;
+  }
+  :root:not([uidensity="compact"]) #unifiedToolbarContainer { min-height: 46px; }
+  #unifiedToolbarContainer:-moz-window-inactive { background: var(--g-window) !important; }
+  #unifiedToolbar :is(global-search-bar, search-bar, .searchbar-textbox, input[type="search"]) {
+    --button-border-radius: 99px !important;
+    border-radius: 99px !important;
+  }
+  .spaces-toolbar-button, .unified-toolbar-button, #composeToolbar2 toolbarbutton,
+  #header-view-toolbar toolbarbutton, .button, #quick-filter-bar button {
+    border-radius: 9px !important;
+  }
+  /* tabs-start */
+  #tabs-toolbar {
+    background: var(--g-side) !important;
+    border-color: var(--g-line) !important;
+    box-shadow: none !important;
+  }
+  .tabmail-tab .tab-background {
+    border: 0 !important;
+    border-radius: 9px !important;
+    margin: 3px 2px !important;
+  }
+  .tabmail-tab:hover .tab-background:not([selected]) { background: var(--g-hover) !important; }
+  .tabmail-tab .tab-background[selected] {
+    background: light-dark(#ffffffdb, #ffffff22) !important;
+    box-shadow: 0 1px 3px #0002 !important;
+  }
+  .tab-line { opacity: 0 !important; }
+  .tab-close-icon { border-radius: 50% !important; }
+  .tabmail-tab[selected] .tab-label { font-weight: 600 !important; }
+
+  /* tabs-end */
+  #folderPane, #folderPaneHeaderBar, #spacesToolbar { background: var(--g-side) !important; }
+  #folderTree li > .container {
+    margin-inline: 5px !important;
+    border-radius: 9px !important;
+  }
+  #folderTree li:not(.selected, .drop-target) > .container:hover { background: var(--g-hover) !important; }
+  #folderTree li.selected > .container {
+    background: var(--g-active) !important;
+    color: var(--g-fg) !important;
+  }
+  #folderTree li.selected > .container > .name { color: var(--g-fg) !important; }
+  #folderTree .new-messages > .container > .unread-count, #folderPaneWriteMessage {
+    background: var(--g-accent) !important;
+    color: var(--g-on-accent) !important;
+    border-radius: 99px !important;
+    border-color: transparent !important;
+  }
+  #folderPaneWriteMessage:hover { filter: brightness(1.1); }
+  #threadPane, #threadTree, #messagePane { background-color: var(--g-view) !important; }
+  #threadTree .card-container { border-radius: 10px !important; }
+  #threadTree .card-layout.selected .card-container {
+    background: color-mix(in srgb, var(--g-accent) 20%, var(--g-view)) !important;
+    border-color: var(--g-focus) !important;
+    color: var(--g-fg) !important;
+  }
+  .list-header-bar, #quick-filter-bar, #messageHeader, #MsgHeadersToolbar, #status-bar {
+    background: var(--g-window) !important;
+    color: var(--g-fg) !important;
+    border-color: var(--g-line) !important;
+  }
+  #msgSubject, .address-container, #qfb-qs-textbox {
+    border-radius: 9px !important;
+    background-color: var(--g-view) !important;
+    color: var(--g-fg) !important;
+  }
+  menupopup, panel {
+    --panel-background: var(--g-pop) !important;
+    --panel-color: var(--g-fg) !important;
+    --panel-border-radius: 12px !important;
+    --panel-border-color: var(--g-line) !important;
+  }
+  menupopup > :is(menu, menuitem) { border-radius: 6px !important; }
+  #folderTree, #threadTree, .tree-view-scrollable-container { scrollbar-width: thin; }
+  /* options */
+}
+}

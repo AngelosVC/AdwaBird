@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=AdwaBird
+Comment=Customize Thunderbird for GNOME
+Comment[es]=Personaliza Thunderbird para GNOME
+Icon=io.github.AngelosVC.AdwaBird
+Exec=adwabird
+Categories=GTK;GNOME;Settings;DesktopSettings;
+Keywords=Mail;Thunderbird;Adwaita;Theme;
+Keywords[es]=Correo;Thunderbird;Adwaita;Tema;
+StartupNotify=true

@@ -1,0 +1,8 @@
+[
+  {
+    "namespace": "acento",
+    "functions": [
+      {"name": "iniciar", "type": "function", "async": true, "parameters": []}
+    ]
+  }
+]

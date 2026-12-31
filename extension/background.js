@@ -1,0 +1,1 @@
+browser.acento.iniciar();
