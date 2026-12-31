@@ -21,6 +21,8 @@ sh install.sh
 
 Launch **AdwaBird** from GNOME or run `~/.local/bin/adwabird`. No root access is required. For a source checkout, `python3 app.py` also works.
 
+To override the desktop language, store `es` or `en` in `~/.config/adwabird/language` and reopen the app. Delete that file to follow the desktop again.
+
 | Distribution | Dependencies |
 | --- | --- |
 | Arch / CachyOS | `sudo pacman -S python-gobject gtk4 libadwaita librsvg` |

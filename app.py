@@ -14,7 +14,10 @@ import theme
 from sync import ACCENTS, desktop, ink
 
 APP = "io.github.AngelosVC.AdwaBird"
-SPANISH = (os.getenv("LANGUAGE") or locale.getlocale()[0] or "").startswith("es")
+LANGUAGE_FILE = Path(GLib.get_user_config_dir()) / "adwabird/language"
+LANGUAGE = (LANGUAGE_FILE.read_text().strip() if LANGUAGE_FILE.is_file() else
+            os.getenv("LANGUAGE") or locale.getlocale()[0] or "")
+SPANISH = LANGUAGE.startswith("es")
 
 
 def tr(es, en):

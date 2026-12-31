@@ -27,6 +27,8 @@ sh install.sh
 
 Abre **AdwaBird** desde GNOME o con `~/.local/bin/adwabird`. También puedes probarlo con `python3 app.py`. La interfaz está disponible en español e inglés según el idioma del escritorio.
 
+Para elegir otro idioma, guarda `es` o `en` en `~/.config/adwabird/language` y vuelve a abrir la aplicación. Elimina ese archivo para seguir otra vez el idioma del escritorio.
+
 En Arch puedes elegir el paquete de la versión para instalar con `pacman -U` en lugar de la instalación local. Para compilarlo, guarda el `PKGBUILD` de la versión junto al archivo `.tar.gz` y ejecuta `makepkg -si`.
 
 ## Configurar el tema
